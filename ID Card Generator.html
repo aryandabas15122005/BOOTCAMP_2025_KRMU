@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card Generator</title>
+    <style>
+        /* This is the CSS section */
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 400px;
+            margin: 0 auto;
+        }
+        
+        .card-form, .id-card {
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        input {
+            width: 90%;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .id-card {
+            background-color: #007bff; /* Simple blue background */
+            color: white;
+            display: flex;
+        }
+
+        #card-photo {
+            width: 80px;
+            height: 80px;
+            background-color: #eee;
+            border: 2px solid white;
+        }
+        
+        .card-details {
+            margin-left: 15px;
+        }
+
+        #card-name {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        #card-title {
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Input form -->
+        <div class="card-form">
+            <h3>Enter your details</h3>
+            <label for="nameInput">Name:</label>
+            <input type="text" id="nameInput"><br>
+
+            <label for="titleInput">Title:</label>
+            <input type="text" id="titleInput"><br>
+            
+            <label for="photoInput">Photo URL:</label>
+            <input type="text" id="photoInput"><br>
+
+            <button id="submitBtn">Generate ID Card</button>
+        </div>
+        
+        <!-- ID Card display -->
+        <div class="id-card">
+            <img id="card-photo" src="">
+            <div class="card-details">
+                <p id="card-name"></p>
+                <p id="card-title"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // --- JavaScript section ---
+
+        // Get the input elements
+        const nameInput = document.getElementById('nameInput');
+        const titleInput = document.getElementById('titleInput');
+        const photoInput = document.getElementById('photoInput');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Get the ID card elements
+        const cardName = document.getElementById('card-name');
+        const cardTitle = document.getElementById('card-title');
+        const cardPhoto = document.getElementById('card-photo');
+
+        // This function runs when the submit button is clicked
+        function updateCard() {
+            // Set the text content of the card elements
+            cardName.textContent = nameInput.value;
+            cardTitle.textContent = titleInput.value;
+            
+            // Set the photo source from the input
+            cardPhoto.src = photoInput.value;
+        }
+
+        // Add a click event listener to the submit button to call the function
+        submitBtn.addEventListener('click', updateCard);
+    </script>
+
+</body>
+</html>

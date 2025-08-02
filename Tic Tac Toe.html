@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe</title>
+    <style>
+        /*
+         * This is the CSS section.
+         * It controls the look and feel of the game.
+         */
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            background-color: #f0f0f0; /* Light gray background */
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px); /* Creates a 3x3 grid */
+            gap: 5px; /* Space between cells */
+            margin: 20px auto; /* Centers the grid */
+            width: 310px; /* Total width of the grid */
+            border: 2px solid #ccc;
+        }
+
+        .cell {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .cell:hover {
+            background-color: #e0e0e0;
+        }
+
+        #status {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            height: 25px; /* Keeps the layout from shifting */
+        }
+
+        #restart-btn {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Aryan's Tic-Tac-Toe</h1>
+    
+    <div id="status"></div>
+
+    <div id="game-board">
+        <!-- These are the 9 cells for the game board -->
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+    </div>
+
+    <button id="restart-btn">Restart Game</button>
+
+    <script>
+        // --- This is the JavaScript section ---
+
+        // Get the HTML elements we need to work with
+        const cells = document.querySelectorAll('.cell');
+        const statusDisplay = document.getElementById('status');
+        const restartButton = document.getElementById('restart-btn');
+
+        // Game state variables
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+
+        // Winning combinations
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+            [0, 4, 8], [2, 4, 6]             // Diagonals
+        ];
+
+        // Function to update the message at the top of the game
+        const updateStatus = (message) => {
+            statusDisplay.textContent = message;
+        };
+
+        // Function to handle a click on a cell
+        const handleCellClick = (event) => {
+            const clickedCell = event.target;
+            const clickedCellIndex = parseInt(clickedCell.getAttribute('data-index'));
+
+            // If the game is not active or the cell is already filled, do nothing
+            if (!gameActive || gameBoard[clickedCellIndex] !== '') {
+                return;
+            }
+
+            // Update the game board and the visual cell
+            gameBoard[clickedCellIndex] = currentPlayer;
+            clickedCell.textContent = currentPlayer;
+
+            checkForWinner();
+        };
+
+        // Function to check if there is a winner or a draw
+        const checkForWinner = () => {
+            let roundWon = false;
+            for (let i = 0; i < winningConditions.length; i++) {
+                const condition = winningConditions[i];
+                let a = gameBoard[condition[0]];
+                let b = gameBoard[condition[1]];
+                let c = gameBoard[condition[2]];
+
+                // If any cell in the winning combination is empty, continue
+                if (a === '' || b === '' || c === '') {
+                    continue;
+                }
+                
+                // If all three cells match, we have a winner
+                if (a === b && b === c) {
+                    roundWon = true;
+                    break;
+                }
+            }
+
+            if (roundWon) {
+                updateStatus(`Player ${currentPlayer} has won!`);
+                gameActive = false;
+                return;
+            }
+
+            // Check for a draw (if all cells are filled and there's no winner)
+            if (!gameBoard.includes('')) {
+                updateStatus('Game ended in a draw!');
+                gameActive = false;
+                return;
+            }
+
+            // If no winner or draw, switch players
+            switchPlayer();
+        };
+
+        // Function to switch between 'X' and 'O'
+        const switchPlayer = () => {
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            updateStatus(`It's Player ${currentPlayer}'s turn`);
+        };
+
+        // Function to reset the game to its starting state
+        const restartGame = () => {
+            gameBoard = ['', '', '', '', '', '', '', '', ''];
+            gameActive = true;
+            currentPlayer = 'X';
+            updateStatus(`It's Player ${currentPlayer}'s turn`);
+
+            // Clear the text content of all cells
+            for (let i = 0; i < cells.length; i++) {
+                cells[i].textContent = '';
+            }
+        };
+
+        // --- Event Listeners ---
+        // Add a click listener to each cell
+        for (let i = 0; i < cells.length; i++) {
+            cells[i].addEventListener('click', handleCellClick);
+        }
+
+        // Add a click listener to the restart button
+        restartButton.addEventListener('click', restartGame);
+
+        // Set the initial status message when the game starts
+        updateStatus(`It's Player ${currentPlayer}'s turn`);
+    </script>
+</body>
+</html>

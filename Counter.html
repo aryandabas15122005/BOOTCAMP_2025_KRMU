@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Counter</title>
+    <style>
+        /* This is the CSS section */
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        #counter-value {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Counter App</h1>
+    <div id="counter-value">0</div>
+    
+    <div>
+        <button id="decrementBtn">-</button>
+        <button id="resetBtn">Reset</button>
+        <button id="incrementBtn">+</button>
+    </div>
+    
+    <script>
+        // --- JavaScript section ---
+
+        // Initialize the counter variable
+        let count = 0;
+
+        // Get the HTML elements
+        const counterValueDisplay = document.getElementById('counter-value');
+        const decrementBtn = document.getElementById('decrementBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const incrementBtn = document.getElementById('incrementBtn');
+
+        // Add event listeners with the logic directly inside
+        decrementBtn.addEventListener('click', function() {
+            count--;
+            counterValueDisplay.textContent = count;
+        });
+        
+        incrementBtn.addEventListener('click', function() {
+            count++;
+            counterValueDisplay.textContent = count;
+        });
+        
+        resetBtn.addEventListener('click', function() {
+            count = 0;
+            counterValueDisplay.textContent = count;
+        });
+    </script>
+
+</body>
+</html>
